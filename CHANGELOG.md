@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-01
+
+### Changed
+
+- Update pnpm to `12.23.0`, Biome to `2.6.9`, and Vitest with V8 coverage to `5.1.2`.
+- Refresh the Python lockfile, including HTTPX `0.29.0`, Pydantic `2.14.4`, Uvicorn `0.55.0`, and Ruff `0.17.6`.
+- Update the setup-uv GitHub Action to `10.4.0`.
+
 ## [1.3.1] - 2026-11-20
 
 ### Changed

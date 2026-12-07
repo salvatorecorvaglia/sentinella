@@ -24,11 +24,6 @@
 
 ## Quick Start 🚀
 
-### Prerequisites
-
-- **Python**: `3.11` or higher.
-- **Package Manager**: [uv](https://github.com/astral-sh/uv) (recommended) or `pip`.
-
 ### Installation
 
 1. **Clone the repository**:

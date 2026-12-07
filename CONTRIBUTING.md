@@ -6,14 +6,6 @@ Thank you for your interest in contributing to **Sentinella**! We welcome contri
 
 ## 🛠 Setting Up Your Development Environment
 
-Sentinella uses [uv](https://github.com/astral-sh/uv) to manage python dependencies, virtual environments, and workspace configurations.
-
-### Prerequisites
-
-- **Python**: `3.11`, `3.12`, or `3.13`.
-- **uv**: Install via curl or your package manager (see [uv installation](https://github.com/astral-sh/uv#installation)).
-- **Node.js** & **npm** *(optional)*: `Node.js 20+` (v24 recommended). Required only if developing or running tests for the Web Dashboard (`sentinella/web/static/` and `tests/web/`).
-
 ### Setup Steps
 
 1. **Fork and clone** the repository:

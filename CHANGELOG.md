@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Update Biome and its schema to `2.6.10`.
+- Refresh the Python lockfile, including FastAPI `0.166.0`, OpenTelemetry API `1.46.1`, Uvicorn `0.56.0`, and uvloop `0.24.0`.
+
 ## [1.3.2] - 2026-12-01
 
 ### Changed

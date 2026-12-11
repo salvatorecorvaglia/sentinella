@@ -12,7 +12,7 @@ on:
   workflow_call:
     inputs:
       release:
-        description: Skip checks that depend on external vulnerability data
+        description: Build and verify release artifacts after branch CI has passed
         type: boolean
         default: false
   workflow_dispatch:
@@ -26,6 +26,7 @@ permissions:
 
 jobs:
   lint:
+    if: ${{ !inputs.release }}
     name: Lint & Format
     timeout-minutes: 15
     runs-on: ubuntu-24.04
@@ -59,6 +60,7 @@ jobs:
         run: uv export --frozen --format requirements-txt --no-emit-project --all-extras --dev | uv run --frozen --with pip-audit pip-audit --strict -r /dev/stdin
 
   test:
+    if: ${{ !inputs.release }}
     name: Test (${{ matrix.os }} - Python ${{ matrix.python-version }})
     timeout-minutes: 15
     runs-on: ${{ matrix.os }}
@@ -119,7 +121,7 @@ jobs:
   test-macos:
     name: Test (macOS arm64 - Python 3.13)
     timeout-minutes: 20
-    if: ${{ github.event_name != 'push' }}
+    if: ${{ !inputs.release && github.event_name != 'push' }}
     runs-on: macos-15
     steps:
       - name: Checkout code
@@ -141,6 +143,7 @@ jobs:
           uv run --frozen --python 3.13 pytest --durations=15
 
   web-test:
+    if: ${{ !inputs.release }}
     name: Web dashboard tests
     timeout-minutes: 15
     runs-on: ubuntu-24.04

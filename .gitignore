@@ -66,6 +66,7 @@ htmlcov/
 
 # Node
 node_modules/
+.pnpm-store/
 .vitest/
 coverage/
 
@@ -81,6 +82,10 @@ site/
 # Project-specific / Sentinella
 sentinella_monitor.egg-info/
 !sentinella.example.toml
+
+# Local runtime & deployment state
+/state/
+.update-state/
 
 # IDEs and Editors
 .idea/
@@ -125,6 +130,8 @@ claude-settings.json
 .antigravitycli/
 .copilot/
 .codex/
+.agents/
+.opencode/
 .cagent/
 .cursor/
 .windsurf/

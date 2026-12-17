@@ -9,8 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Update Biome and its schema to `2.6.10`.
-- Refresh the Python lockfile, including FastAPI `0.166.0`, OpenTelemetry API `1.46.1`, Uvicorn `0.56.0`, and uvloop `0.24.0`.
+- Update Biome and its schema to `2.6.11` and jsdom to `31.3.0`.
+- Update Ruff to `0.17.7` and refresh the Python lockfile, including FastAPI `0.168.1`, OpenTelemetry API `1.46.1`, Uvicorn `0.58.0`, and uvloop `0.24.0`.
+- Update the setup-uv GitHub Action to `10.4.2`, require successful CI for the tagged commit before building release artifacts, and skip ordinary CI jobs during release builds.
 
 ## [1.3.2] - 2026-12-01
 

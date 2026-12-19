@@ -76,9 +76,6 @@ coverage/
 *.sqlite3
 *.log
 
-# Documentation
-site/
-
 # Project-specific / Sentinella
 sentinella_monitor.egg-info/
 !sentinella.example.toml

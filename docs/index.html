@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinella — Terminal and web system monitoring</title>
+<meta name="description" content="Monitor local and remote hosts with Sentinella, an open-source Python system monitor for Linux, BSD, macOS and Windows.">
+<link rel="icon" href="sentinella.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong><img src="sentinella.svg" width="44" height="44" alt="">Sentinella</strong>
+  <nav>
+    <a href="https://github.com/salvatorecorvaglia/sentinella#readme">Docs</a>
+    <a href="https://pypi.org/project/sentinella-monitor/">PyPI</a>
+    <a href="https://github.com/salvatorecorvaglia/sentinella">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+<section>
+  <div>
+    <small>Open source · Python 3.11+</small>
+    <h1>Sentinella</h1>
+    <p>Monitor local and remote systems from your terminal or browser. Track processes, containers and resource usage across Linux, BSD, macOS and Windows.</p>
+    <div class="cmd"><code>pip install sentinella-monitor</code><button aria-live="polite">Copy</button></div>
+    <a class="start" href="#commands">Run your first command ↓</a>
+  </div>
+  <figure>
+    <figcaption>◆ &nbsp; host-01 <span>Sample metrics</span></figcaption>
+    <div role="group" aria-label="Select a resource to view sample history">
+      <button aria-pressed="true">CPU <b>34%</b></button>
+      <button aria-pressed="false">Memory <b>62%</b></button>
+      <button aria-pressed="false">Disk <b>48%</b></button>
+    </div>
+    <svg viewBox="0 0 480 160" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="fade" x2="0" y2="1">
+        <stop stop-color="currentColor" stop-opacity=".42"/>
+        <stop offset="1" stop-color="currentColor" stop-opacity=".02"/>
+      </linearGradient></defs>
+      <path fill="url(#fade)"/>
+      <polyline stroke="currentColor" stroke-width="2.5" fill="none"/>
+    </svg>
+    <aside>−60s <span>−30s</span> 0s</aside>
+  </figure>
+</section>
+<h2 id="commands">Command guide</h2>
+<article><div><h3>Terminal dashboard</h3>Inspect running processes and system activity.</div>
+<div class="cmd"><code>sentinella</code><button aria-live="polite">Copy</button></div></article>
+<article><div><h3>Web dashboard</h3>Start the local dashboard on port 8080.</div>
+<div class="cmd"><code>sentinella web</code><button aria-live="polite">Copy</button></div></article>
+<article><div><h3>System summary</h3>Check hardware, operating system and resource usage.</div>
+<div class="cmd"><code>sentinella fetch</code><button aria-live="polite">Copy</button></div></article>
+<article><div><h3>JSON export</h3>Send a metrics snapshot to standard output for scripts.</div>
+<div class="cmd"><code>sentinella print --format json</code><button aria-live="polite">Copy</button></div></article>
+</main>
+<footer>Sentinella · MIT License <a href="https://github.com/salvatorecorvaglia/sentinella/releases">Releases ↗</a></footer>
+<script>
+const histories = [
+  [20,22,18,24,31,20,19,24,54,49,71,38,28,30,22,19,26,38,32,28,33,54,42,76,88,45,37,42,32,26,32,24,20,22,37,49,32,42,29,34],
+  [41,42,41,43,43,48,48,47,51,50,53,52,54,54,64,65,66,61,62,62],
+  [45,45,45,45,46,46,46,46,46,46,46,47,47,47,47,47,48,48,48,48]
+]
+const options = document.querySelectorAll('figure button')
+function show(index) {
+  options.forEach((item,i) => item.setAttribute('aria-pressed',i === index))
+  const points = histories[index].map((v,i,a) => [480*i/(a.length-1),160-v*1.6]).join(' ')
+  document.querySelector('polyline').setAttribute('points',points)
+  document.querySelector('path').setAttribute('d','M'+points+' L480 160 H0 Z')
+}
+options.forEach((item,i) => item.onclick = () => show(i))
+show(0)
+for (const button of document.querySelectorAll('.cmd button')) {
+  const code = button.previousElementSibling
+  let timer
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent)
+      button.textContent = 'Copied'
+    } catch {
+      getSelection().selectAllChildren(code)
+      button.textContent = 'Selected'
+    }
+    clearTimeout(timer)
+    timer = setTimeout(() => button.textContent = 'Copy',1800)
+  }
+}
+</script>
+</body>
+</html>

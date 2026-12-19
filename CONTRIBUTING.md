@@ -22,8 +22,9 @@ Thank you for your interest in contributing to **Sentinella**! We welcome contri
 
 3. **Install web dashboard test dependencies** *(optional, for web dashboard development)*:
    ```bash
-   npm install
+   pnpm install --frozen-lockfile
    ```
+   This project is managed with **pnpm** (pinned via `packageManager` in `package.json`); please do not use `npm` to install or run scripts.
 
 ---
 
@@ -90,14 +91,14 @@ The Web Dashboard client-side logic is tested using [Vitest](https://vitest.dev/
 
 ```bash
 # Run the web dashboard test suite
-npm test
+pnpm test
 
 # Run tests in watch mode during development
-npm run test:watch
+pnpm run test:watch
 
 # Run with coverage of lib.js and app.js; fails below the floor in
 # vitest.config.mjs (CI runs this)
-npm run test:coverage
+pnpm run test:coverage
 ```
 
 The Web Dashboard test suite covers:
@@ -127,7 +128,7 @@ When you are ready to submit your changes, please follow these steps:
    uv run pytest --cov
 
    # If you modified web dashboard assets or tests:
-   npm test
+   pnpm test
    ```
 5. **Commit your changes** with a clear and descriptive commit message.
 6. **Push your branch** to your fork and **open a Pull Request** against the `main` branch of the original repository.

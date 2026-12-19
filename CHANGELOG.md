@@ -86,7 +86,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - API key overrides through `SENTINELLA_WEB_API_KEY` and `SENTINELLA_REMOTE_API_KEY` environment variables.
 - Remote process command-line sharing through the opt-in `remote.expose_cmdline` setting.
 - API version compatibility warnings in the remote client and web dashboard, plus refresh interval and process sort definitions in `/health`.
-- JavaScript coverage reporting with `npm run test:coverage` and expanded security, robustness, dashboard, and TUI regression coverage.
+- JavaScript coverage reporting with `pnpm run test:coverage` and expanded security, robustness, dashboard, and TUI regression coverage.
 
 ### Changed
 

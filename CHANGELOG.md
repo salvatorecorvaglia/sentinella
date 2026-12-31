@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Require FastAPI `0.170.8` or later.
+- Run scheduled macOS tests on Intel runners.
+- Update pnpm to `12.31.0` and Biome to `2.6.12`.
+
 ## [1.4.1] - 2026-12-22
 
 ### Added
